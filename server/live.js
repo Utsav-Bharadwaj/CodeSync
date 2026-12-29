@@ -89,7 +89,7 @@ export function attach(server,app,db){
       if(remove){
         await db.query('DELETE FROM editors WHERE code=$1 AND account_id=$2',[code,member.id])
         for(const peer of await io.in(code).fetchSockets())if(peer.data.id===member.id)peer.disconnect(true)
-      }else await db.query('INSERT INTO editors VALUES($1,$2) ON CONFLICT DO NOTHING',[code,member.id])
+      }else await db.query('WITH cleared AS (DELETE FROM access_requests WHERE code=$1 AND account_id=$2) INSERT INTO editors VALUES($1,$2) ON CONFLICT DO NOTHING',[code,member.id])
       ack(null)
     }))
   })

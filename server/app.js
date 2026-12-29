@@ -1,5 +1,6 @@
 import {allowed,production} from './config.js'
 import {installAuth} from './auth.js'
+import {installAccess} from './access.js'
 import express from 'express'
 import {randomBytes} from 'node:crypto'
 
@@ -22,6 +23,7 @@ export function createApp(db) {
     next()
   }, express.json({limit:'1mb'}))
   installAuth(app,db)
+  installAccess(app,db)
   app.post('/api/rooms', async (req,res)=>{
     const code = randomBytes(8).toString('hex')
     await db.query("INSERT INTO rooms(code,text,language,version,owner_id) VALUES ($1,'','python',1,$2)",[code,req.user.id])

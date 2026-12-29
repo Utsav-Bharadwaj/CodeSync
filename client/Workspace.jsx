@@ -1,3 +1,4 @@
+import {Inbox,Lookup} from './Access.jsx'
 import React,{useState} from 'react'
 import {Sun,Moon,Plus,Search,Star,LogOut,ArrowUpRight,Copy,Check,CodeXml,PanelsTopLeft,MessagesSquare,ArrowLeft,FolderOpen} from 'lucide-react'
 
@@ -51,6 +52,15 @@ export function Dashboard({user,history,openRoom,busy,id,setId,languages,message
   const [starred,setStarred]=useState(false)
   const [lang,setLang]=useState('')
   const [show,setShow]=useState(false)
+  const [lookup,setLookup]=useState('')
+  const search=query.trim().toLowerCase()
+  const exact=/^[a-f0-9]{16}$/.test(search)&&!history.some(r=>r.code===search)
+  function submit(e){
+    e.preventDefault()
+    const code=id.trim().toLowerCase()
+    if(/^[a-f0-9]{16}$/.test(code)&&!history.some(r=>r.code===code))setLookup(code)
+    else openRoom(false)
+  }
   function pin(code){
     const next=pins.includes(code)?pins.filter(x=>x!==code):[code,...pins]
     setPins(next)
@@ -66,14 +76,16 @@ export function Dashboard({user,history,openRoom,busy,id,setId,languages,message
       <button className="outline" aria-expanded={show} onClick={()=>setShow(!show)}><FolderOpen/>Open by ID</button></div></div>
       <Artwork/>
     </div>
-    {show&&<form className="lookup" onSubmit={e=>{e.preventDefault();openRoom(false)}}>
-      <label>Room ID<input autoFocus required placeholder="Enter a room ID" value={id} onChange={e=>setId(e.target.value)}/></label>
+    {show&&<form className="lookup" onSubmit={submit}>
+      <label>Room ID<input autoFocus required placeholder="Enter a room ID" value={id} onChange={e=>{setLookup('');setId(e.target.value)}}/></label>
       <button disabled={busy}>Open room</button>
       {['127.0.0.1','localhost'].includes(location.hostname)&&<details><summary>Import a room created before accounts</summary>
         <p>Enter the 16-character ID above to claim an unowned room. For an eight-character browser draft, use Open room in its original browser.</p>
         <button type="button" disabled={busy} onClick={()=>openRoom(false,id,true)}>Import room</button>
       </details>}
     </form>}
+    {show&&lookup&&<Lookup key={lookup} {...{code:lookup,openRoom,busy}}/>}
+    <Inbox/>
     {message&&<p role="alert">{message}</p>}
     <div className="filters">
       <button aria-pressed={!starred} onClick={()=>setStarred(false)}><PanelsTopLeft/>My rooms</button>
@@ -92,7 +104,8 @@ export function Dashboard({user,history,openRoom,busy,id,setId,languages,message
       </button>
       <button className="icon" title="Star room" aria-label={'Star '+r.code} aria-pressed={pins.includes(r.code)} onClick={()=>pin(r.code)}><Star fill={pins.includes(r.code)?'currentColor':'none'}/></button>
     </div>)}</div>
-    {!rows.length&&<div className="empty"><FolderOpen/><h2>{query||lang?'No matching rooms':starred?'No starred rooms':'Your first room starts here'}</h2>
+    {exact&&(!show||lookup!==search)&&<Lookup key={search} {...{code:search,openRoom,busy}}/>}
+    {!exact&&!rows.length&&<div className="empty"><FolderOpen/><h2>{query||lang?'No matching rooms':starred?'No starred rooms':'Your first room starts here'}</h2>
     {query||lang?<button onClick={()=>{setQuery('');setLang('')}}>Clear filters</button>:starred?'Select the star on a room to keep it here.':'Select New room to open the editor.'}</div>}
   </div>
 }

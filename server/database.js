@@ -13,6 +13,10 @@ async function schema(client,file) {
     await client.query('CREATE INDEX IF NOT EXISTS room_history ON rooms(owner_id,updated_at DESC)')
     await client.query('ALTER TABLE rooms ADD COLUMN IF NOT EXISTS ystate bytea')
     await client.query('CREATE TABLE IF NOT EXISTS editors(code text REFERENCES rooms(code) ON DELETE CASCADE, account_id integer REFERENCES accounts(id) ON DELETE CASCADE, PRIMARY KEY(code,account_id))')
+    await client.query(`CREATE TABLE IF NOT EXISTS access_requests(
+      id serial PRIMARY KEY, code text NOT NULL REFERENCES rooms(code) ON DELETE CASCADE,
+      account_id integer NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+      declined boolean NOT NULL DEFAULT false, UNIQUE(code,account_id))`)
     await client.query(`CREATE TABLE IF NOT EXISTS messages(
       id serial PRIMARY KEY, code text NOT NULL REFERENCES rooms(code) ON DELETE CASCADE,
       author integer NOT NULL REFERENCES accounts(id), body text NOT NULL CHECK(length(body) BETWEEN 1 AND 1000),

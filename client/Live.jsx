@@ -1,3 +1,4 @@
+import {Inbox} from './Access.jsx'
 import {RoomBar} from './Workspace.jsx'
 import Console from './Console.jsx'
 import Chat from './Chat.jsx'
@@ -88,6 +89,7 @@ export default function Live({room,languages,leave,theme}){
   }
   return <section>
     <RoomBar room={room} chat={chat} toggle={()=>setChat(!chat)} leave={()=>{if(!dirty||confirm('Leave and discard unsaved edits?'))leave()}}/>
+    {owner && <Inbox room={room.code} socket={socket}/> }
     {owner && <details className="sharing"><summary>Manage editors ({members.length})</summary>
       <form onSubmit={e=>{e.preventDefault();share(e.target.elements.email.value,false)}}>
         <label>Registered email<input name="email" type="email" required placeholder="Editor’s registered email"/></label>

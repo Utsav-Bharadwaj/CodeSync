@@ -58,11 +58,37 @@ test('room lifecycle, validation, stale writes and restart',async t=>{
   assert.equal((await send('POST','@login',{...person,password:'invalid-password'})).status,401)
   assert.equal((await send('POST','@login',person)).status,200)
   assert.equal((await send('GET',path)).data.text,edit.text)
+  const owner=cookie
+  cookie=""
   await send('POST','@register',{...person,email:'second@example.test'})
   assert.equal((await send('GET')).data.length,0)
   assert.equal((await send('GET',path)).status,404)
   assert.equal((await send('PUT',path,{...edit,version:2})).status,404)
   assert.equal((await send('POST','@import',legacy)).status,404)
+  const guest=cookie
+  const status=async()=> (await send('GET','@access'+path)).data.status
+  assert.equal(await status(),'private')
+  for(const code of [saved.code,legacy.code]){
+    assert.equal((await send('POST','@access',{code})).status,201)
+    assert.equal((await send('POST','@access',{code})).status,409)
+  }
+  assert.equal(await status(),'pending')
+  assert.equal((await send('GET',path)).status,404)
+  assert.deepEqual((await send('GET','@access')).data,[])
+  cookie=owner
+  const [first,second]=(await send('GET','@access')).data
+  const decide=(id,approve)=>send('POST','@access/decision',{id,approve})
+  cookie=guest
+  assert.equal((await decide(first.id,true)).status,404)
+  cookie=owner
+  assert.equal((await decide(first.id,true)).status,200)
+  assert.equal((await decide(second.id,false)).status,200)
+  assert.equal((await decide(second.id,true)).status,404)
+  cookie=guest
+  assert.equal(await status(),'allowed')
+  assert.equal((await send('GET',path)).data.text,edit.text)
+  assert.equal((await send('GET','@access/'+legacy.code)).data.status,'declined')
+  assert.equal((await send('GET','/'+legacy.code)).status,404)
   await db.query("UPDATE sessions SET expires=now()-interval '1 day'")
   assert.equal((await send('GET')).status,401)
   await db.end()

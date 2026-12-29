@@ -65,3 +65,9 @@ main section>.sharing{margin:12px 0}
 @media(min-width:841px){.collab .chat{height:100%;min-height:0;max-height:calc(40vh + 350px)}}
 @media(max-width:840px){.hero .art{width:29%}.filters label{margin-left:0}.account{margin-top:6vh}.account .art{display:none}.chat{height:440px}}
 @media(max-width:720px){.hero .art,.avatar{display:none}.hero{padding:25px 18px;margin:18px 0}.top{gap:6px}.top strong{font-size:19px}.desk button{padding:10px}.filters label{flex:1;min-width:130px}.filters input{width:100%}.filters{gap:6px}.roomBar{font-size:13px;gap:6px}.roomBar button{padding:7px;font-size:12px}.toolbar{flex-wrap:wrap}.account form{padding:22px}.account h1{margin:8px 0}.account p{margin:8px 0}.account{margin-top:26px;gap:12px}.account br{display:none}.account h1{font-size:34px}.controls{gap:6px}.controls button{font-size:13px}}
+
+.requests{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;overflow-wrap:anywhere;display:grid;gap:10px}
+.requests p{margin:0;color:var(--muted)}
+.requests>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.requests>div span{flex:1 1 240px;min-width:0}
+.requests button{justify-self:start}

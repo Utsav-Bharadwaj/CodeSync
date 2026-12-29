@@ -42,3 +42,5 @@ Run npm test --prefix client for input/output examples in each language, diagnos
 Use the sun or moon in the header to change the theme across the dashboard, editor and console. Search by ID or language, filter by language, or star a room. Stars are scoped to an account in this browser. Theme preferences are shared across accounts in this browser.
 
 Open by ID accepts existing server rooms and browser drafts. Inside a room, the copy icon copies the ID and Rooms returns to the dashboard. Chat toggles the sidebar without closing the room. On narrow screens chat appears below the console.
+
+Enter a full private room ID in Search rooms or Open by ID and choose Request access. The owner sees your account name and email on their dashboard and inside the room. The owner should confirm your identity separately because emails are unverified. Decisions refresh automatically while the lookup stays open. After approval, click Open room or refresh My rooms. Declined requests cannot be resubmitted. Owners can still grant access manually.
