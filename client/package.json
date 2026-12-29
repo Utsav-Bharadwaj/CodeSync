@@ -1,0 +1,28 @@
+{
+  "name": "codesync-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "prebuild": "node prepare.mjs",
+    "predev": "node prepare.mjs",
+    "test": "node prepare.mjs && node --test"
+  },
+  "dependencies": {
+    "java2js": "^1.2.22",
+    "JSCPP": "^2.0.9",
+    "lucide-react": "^1.96.0",
+    "monaco-editor": "^0.58.0",
+    "quickjs-emscripten": "^0.32.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "skulpt": "^1.2.0",
+    "socket.io-client": "^4.8.4",
+    "vite": "^8.4.4",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

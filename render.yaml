@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: codesync
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --prefix client --include=dev && npm run build --prefix client && npm ci --prefix server --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "26.15.1"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: codesync-db
+          property: connectionString
+databases:
+  - name: codesync-db
+    region: singapore
+    plan: free
+    ipAllowList: []

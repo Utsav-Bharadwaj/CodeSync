@@ -1,0 +1,67 @@
+:root{color-scheme:dark;--bg:#090f18;--card:#111c2a;--bar:#192738;--line:#2a3a4d;--ink:#eef5fc;--muted:#a3b4c9;--accent:#67efc5;--button:#67efc5;--on:#09231f;--wash:#103637;--error:#ffafaa}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f6fb;--card:white;--bar:#eef3fa;--line:#cdd8e5;--ink:#162339;--muted:#475d74;--accent:#006954;--button:#007762;--on:white;--wash:#d4f7ed;--error:#b11c35}
+body{background:var(--bg);color:var(--ink);font-size:16px}
+main{width:min(1100px,92%);padding:0 0 40px}
+main:has(.collab){width:min(1500px,95%)}
+.top,.roomBar,.filters,.actions,.top strong,.desk button,.top button,.roomBar button,.badge,.filters label{display:flex;align-items:center;gap:9px}
+.top{padding:16px 0;border-color:var(--line);gap:16px}
+.top strong{margin-right:auto;letter-spacing:-.8px;font-size:22px}
+.top strong svg{color:var(--accent);width:32px;height:32px;stroke-width:2.6}
+button svg,.desk svg:not(.art),.filters svg{width:18px;height:18px;flex:none}
+.top button,.roomBar button,.desk button{width:auto;border:0;border-radius:10px;padding:11px 15px;color:var(--ink);background:transparent;font:600 14px system-ui;cursor:pointer}
+.top button,.roomBar button,.desk .icon{padding:8px}
+.top button:hover,.roomBar button:hover,.desk button:hover{background:var(--bar)}
+.top button.icon,.roomBar button{border:1px solid var(--line)}
+.avatar{background:var(--wash);color:var(--accent);font:bold 15px system-ui;padding:8px 12px;border-radius:50%}
+.hero{margin:36px 0 26px;display:flex;align-items:center;justify-content:space-between;padding:28px 4%;background:linear-gradient(115deg,var(--card) 30%,var(--wash));border:1px solid var(--line);border-radius:22px;gap:12px}
+.hero>div{min-width:0}
+.art{width:38%;color:var(--accent);max-width:380px;flex:none}
+.hero h1{font-size:clamp(30px,4vw,48px);overflow-wrap:anywhere;margin:10px 0 0;letter-spacing:-.045em}
+.hero p{margin:10px 0 20px}
+.hero small,.account small{font:700 11px monospace;letter-spacing:2px}
+.account{margin:9vh auto 0;max-width:980px}
+.account h1{font-size:clamp(42px,6vw,72px)}
+.account .art{width:85%;max-width:310px}
+.account form{padding:32px;box-shadow:0 14px 45px #0001}
+.account h2{letter-spacing:-1px;font-size:28px}
+.account form,.lookup,.panel,.chat,.chat form,.sharing form{background:var(--card);border-color:var(--line)}
+p,.hint,.controls span,.event,.bubble time,.toolbar,summary,.profile small,time,details{color:var(--muted)}
+h1 span,small,.account .switch,.sharing summary,.bubble strong,p[role=status] button{color:var(--accent)}
+form input,.io textarea,.io pre,select,.filters input{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+form button,.desk .actions button:first-child,.desk .lookup button,.runner button:first-child:not(.stop){background:var(--button);color:var(--on)}
+.desk .outline{background:var(--card);border:1px solid var(--line)}
+.lookup{width:100%;max-width:600px;margin-bottom:24px}
+.filters{flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+.filters button{color:var(--muted)}
+.filters button[aria-pressed=true],.roomBar button[aria-pressed=true]{color:var(--accent);background:var(--wash)}
+.filters label{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:0 10px;color:var(--muted)}
+.filters input{background:transparent;min-width:0;width:150px;font:14px system-ui;padding:10px 0;border:0}
+.filters select{padding:10px;font-size:14px;background:var(--card)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px;margin-top:22px}
+.roomCard{position:relative;background:var(--card);border-radius:15px;border:1px solid var(--line);overflow:hidden}
+.roomCard:hover{border-color:var(--accent)}
+.desk .roomLink{width:100%;align-items:flex-start;flex-direction:column;padding:22px;gap:14px}
+.roomLink code{font-size:17px}
+.roomLink time{font-size:12px;font-weight:400}
+.roomLink>svg{position:absolute;bottom:20px;right:18px;color:var(--muted)}
+.roomCard .icon{position:absolute;top:15px;right:14px;color:var(--muted)}
+.roomCard [aria-pressed=true]{color:#d89710}
+.badge{color:var(--accent);font-size:13px}
+.empty{text-align:center;padding:48px 10px;color:var(--muted);font-size:14px}
+.empty h2{color:var(--ink);font-size:21px}
+.empty button{margin:auto;color:var(--accent)}
+.roomBar{justify-content:flex-start;flex-wrap:wrap;border-color:var(--line);font-size:15px;padding:14px 0}
+.roomBar button:last-child[aria-pressed]{margin-left:auto}
+.collab.focus{grid-template-columns:minmax(0,1fr)}
+.focus .chat{display:none}
+.toolbar,.people,.controls .clear{background:var(--bar);color:var(--ink)}
+.chat .bubble div,.runner{color:var(--ink)}
+.runner{border-color:var(--line)}
+[role=alert],.failure,.sharing p button{color:var(--error)}
+main section>p[role=status]{font-size:14px;margin:10px 0}
+main section>.sharing{margin:12px 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(min-width:841px){.collab .chat{height:100%;min-height:0;max-height:calc(40vh + 350px)}}
+@media(max-width:840px){.hero .art{width:29%}.filters label{margin-left:0}.account{margin-top:6vh}.account .art{display:none}.chat{height:440px}}
+@media(max-width:720px){.hero .art,.avatar{display:none}.hero{padding:25px 18px;margin:18px 0}.top{gap:6px}.top strong{font-size:19px}.desk button{padding:10px}.filters label{flex:1;min-width:130px}.filters input{width:100%}.filters{gap:6px}.roomBar{font-size:13px;gap:6px}.roomBar button{padding:7px;font-size:12px}.toolbar{flex-wrap:wrap}.account form{padding:22px}.account h1{margin:8px 0}.account p{margin:8px 0}.account{margin-top:26px;gap:12px}.account br{display:none}.account h1{font-size:34px}.controls{gap:6px}.controls button{font-size:13px}}
